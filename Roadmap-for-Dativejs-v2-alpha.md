@@ -41,7 +41,7 @@ The **V2** of DativeJs compiler need the mustache to have space
 
 But in **v2-alpha**
 
-```twig
+```handlebars
 <script type="text/dative" id="template">
    <!-- This will render -->
    <h1>{{ value }}</h1>
@@ -86,8 +86,28 @@ The second will not be rendered
 
 ```handlebars
   <ul>
-  {{#each {food of foods} }}
+  {{#each (food as foods)}}
     <li>{{food}}</li>
-  {{>each}}
+  {{/each}}
   </ul>
+```
+
+- ``conditional rendering``
+Before
+```ts
+  template: `
+    <div dv-if="show">
+      Yooo
+    </div>
+  `
+```
+And the dv-if doesn't work well and no else
+So in ``v2-alpha`` we do
+
+```handlebars
+  {{#if show}}
+    <h1>Yooo</h1>
+  {{:else}}
+    <h1>Heyy</h1>
+  {{/if}}
 ```
