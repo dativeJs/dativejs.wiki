@@ -6,7 +6,20 @@ The new features now are more incredible
 
 - `update: function ({data}){}` the update options has been depreciated
 
-- `store` the store options has been depreciated too.In DativeJs v2-alpha after installing Dytejs `Dative.use(Dyte)` Dyte will be global. So you'll have to access it with the `$store`
+- `store` the store options has been depreciated too.In DativeJs v2-alpha after installing Dytejs, Dyte will be global. So you'll have to access it with the `$store`
+
+- `Dative.use` has been depreciated use
+```js
+ var app = new Dative({
+   el: "#app",
+   ...,
+   use: [function({ proto, instance, Dative }){
+    // proto is the Dative.prototype
+   // instance is the `this`
+  // Dative is the Dative constructor
+ }]
+ })
+```
 
 - `template` The template for the instance can be written like this now
 
@@ -105,8 +118,10 @@ And the dv-if doesn't work well and no else
 So in ``v2-alpha`` we do
 
 ```handlebars
-  {{#if show}}
+  {{#if (show)}}
     <h1>Yooo</h1>
+  {{:elseif (typeof show == 'object')}}
+   <p style="color: red">Error</p>
   {{:else}}
     <h1>Heyy</h1>
   {{/if}}
