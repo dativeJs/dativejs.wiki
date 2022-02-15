@@ -92,7 +92,7 @@ The second will not be rendered
      `
    }).join("")
    }
-  </li>
+  </ul>
  `
 ```
  Now ``v2-alpha`` 
