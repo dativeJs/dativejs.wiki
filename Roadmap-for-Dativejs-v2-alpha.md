@@ -4,18 +4,18 @@ The new features now are more incredible
 
 - `render()` is not compulsory again
 
-- `update: function ({data}){}` the update options has been depreciated
+- `update: function ({data}){}` the update options has been deprecated
 
-- `store` the store options has been depreciated too.In DativeJs v2-alpha after installing Dytejs, Dyte will be global. So you'll have to access it with the `$store`
+- `store` the store options has been deprecated too.In DativeJs v2-alpha after installing Dytejs, Dyte will be global. So you'll have to access it with the `$store`
 
-- `Dative.use` has been depreciated use
+- `Dative.use` has been deprecated use
 ```js
  var app = new Dative({
    el: "#app",
    ...,
    use: [function({ proto, instance, Dative }){
     // proto is the Dative.prototype
-   // instance is the `this`
+   // instance is the current application
   // Dative is the Dative constructor
  }]
  })
@@ -70,10 +70,10 @@ First the html comment
  <h1>{{ value }}</h1>
 ```
 
-Second is like the ``reactjs`` comment 
+Second is like the ``handlebars`` comment 
 
 ```handlebars 
- {{/** This is a dative comment **/}}
+ {{!This is a dative comment}}
 <h1>{{value}}</h1>
 ```
 The first comment will be rendered to the browser
@@ -99,7 +99,7 @@ The second will not be rendered
 
 ```handlebars
   <ul>
-  {{#each (food as foods)}}
+  {{#each foods as food}}
     <li>{{food}}</li>
   {{/each}}
   </ul>
@@ -118,9 +118,9 @@ And the dv-if doesn't work well and no else
 So in ``v2-alpha`` we do
 
 ```handlebars
-  {{#if (show)}}
+  {{#if show}}
     <h1>Yooo</h1>
-  {{:elseif (typeof show == 'object')}}
+  {{:else if typeof show == 'object'}}
    <p style="color: red">Error</p>
   {{:else}}
     <h1>Heyy</h1>
