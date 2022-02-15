@@ -21,6 +21,20 @@ The new features now are more incredible
  })
 ```
 
+## OR
+
+```ts
+   var app = new Dative({
+   el: "#app",
+   ....
+   })
+   app.use(function({ proto, instance, Dative }){
+    // proto is the Dative.prototype
+   // instance is the current application
+  // Dative is the Dative constructor
+ })
+```
+
 - `template` The template for the instance can be written like this now
 
 ```html
